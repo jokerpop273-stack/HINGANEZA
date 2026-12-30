@@ -61,7 +61,7 @@ def agronomist_phones() -> set[str]:
 
 
 def is_agronomist(user: dict) -> bool:
-    return user["phone"] in agronomist_phones()
+    return user["phone"] in agronomist_phones() or store.is_agronomist_phone(user["phone"])
 
 
 def require_agronomist(user: dict = Depends(current_user)) -> dict:

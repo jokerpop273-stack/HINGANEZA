@@ -49,6 +49,11 @@ CREATE TABLE IF NOT EXISTS alerts (
   data TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_alerts_parcel ON alerts(parcel_id);
+CREATE TABLE IF NOT EXISTS agronomists (
+  phone TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  added_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS alert_levels (
   key TEXT PRIMARY KEY,
   parcel_id TEXT NOT NULL,
@@ -93,6 +98,32 @@ def get_or_create_user(phone: str) -> dict:
             "SELECT id, phone, created_at FROM users WHERE phone = ?", (phone,)
         ).fetchone()
         return dict(row)
+
+
+# ---- agronomists -------------------------------------------------------------
+def add_agronomist(phone: str, name: str) -> None:
+    with connect() as conn:
+        conn.execute(
+            "INSERT OR REPLACE INTO agronomists (phone, name, added_at) VALUES (?, ?, ?)",
+            (phone, name, _now_iso()),
+        )
+
+
+def remove_agronomist(phone: str) -> bool:
+    with connect() as conn:
+        return conn.execute("DELETE FROM agronomists WHERE phone = ?", (phone,)).rowcount > 0
+
+
+def list_agronomists() -> list[dict]:
+    with connect() as conn:
+        rows = conn.execute("SELECT phone, name, added_at FROM agronomists ORDER BY name")
+        return [dict(r) for r in rows.fetchall()]
+
+
+def is_agronomist_phone(phone: str) -> bool:
+    with connect() as conn:
+        row = conn.execute("SELECT 1 FROM agronomists WHERE phone = ?", (phone,)).fetchone()
+        return row is not None
 
 
 # ---- one-time codes ----------------------------------------------------------

@@ -230,7 +230,15 @@ def get_parcel(parcel_id: str, user: dict = Depends(current_user)) -> Parcel:
 
 @app.post("/api/v1/parcels", response_model=Parcel, status_code=201)
 def create_parcel(payload: ParcelCreate, user: dict = Depends(current_user)) -> Parcel:
-    resolved = upi_resolver.resolve(payload.upi)
+    if payload.lat is not None:
+        resolved = ResolvedParcel(
+            centroid=Centroid(lat=payload.lat, lng=payload.lng),
+            geometry=None,
+            source="farmer-gps",
+            is_mock=False,
+        )
+    else:
+        resolved = upi_resolver.resolve(payload.upi)
     if resolved is None:
         raise HTTPException(status_code=404, detail="UPI not found in the land registry")
 
@@ -456,7 +464,8 @@ async def chat_recommend(
 
     crop = payload.crop or (parcel.crop if parcel else None) or detect_crop(payload.message)
     soil = payload.soil or (parcel.soil if parcel else None)
-    ndvi = mock_index("ndvi", parcel.centroid.lat, parcel.centroid.lng) if parcel else None
+    # Satellite values are simulated, so they must not drive advice. Restore with the real feed.
+    ndvi = None
     context = ChatContext(
         parcel_name=parcel.name if parcel else None, crop=crop, ndvi=ndvi, soil=soil
     )

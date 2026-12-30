@@ -2,7 +2,7 @@ import re
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 RWANDA_LAT = (-2.9, -1.0)
 RWANDA_LNG = (28.8, 30.95)
@@ -79,6 +79,15 @@ class ParcelCreate(BaseModel):
     crop: CropName = "maize"
     soil: SoilNPK | None = None
     sms_opt_in: bool = False  # SMS goes to the verified login number
+    # Optional GPS position from the farmer's phone, used instead of the UPI lookup.
+    lat: float | None = Field(None, ge=RWANDA_LAT[0], le=RWANDA_LAT[1])
+    lng: float | None = Field(None, ge=RWANDA_LNG[0], le=RWANDA_LNG[1])
+
+    @model_validator(mode="after")
+    def check_position(self):
+        if (self.lat is None) != (self.lng is None):
+            raise ValueError("Send both lat and lng, or neither")
+        return self
 
     @field_validator("upi")
     @classmethod

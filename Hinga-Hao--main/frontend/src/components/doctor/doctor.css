@@ -1,0 +1,53 @@
+/* Plant Doctor. Reuses .btn, .chat-header, .icon-btn, .muted, .form-error, .spin from app.css. */
+.doc-drawer { position: absolute; top: 0; left: 0; bottom: 0; width: min(440px, 100%); z-index: 1200; display: flex; flex-direction: column; background: #fff; box-shadow: 4px 0 20px rgba(0,0,0,.2); animation: doc-slide 0.2s ease; }
+.doc-drawer[hidden] { display: none; }
+@keyframes doc-slide { from { transform: translateX(-100%); } to { transform: none; } }
+.doc-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #e5e7eb; }
+.doc-tab { min-height: 40px; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.doc-tab.active { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+.doc-spacer { flex: 1; }
+.doc-body { flex: 1; overflow-y: auto; padding: 12px; }
+.doc-stack { display: flex; flex-direction: column; gap: 12px; }
+.doc-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+.doc-field select, .doc-field textarea, .doc-field input[type="text"] { padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; font-size: 16px; }
+.doc-btn { min-height: 48px; justify-content: center; font-size: 1rem; cursor: pointer; }
+.doc-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.doc-tip { margin: 0; padding: 10px 12px; border-radius: 8px; background: #f0fdf4; font-size: 0.88rem; }
+.doc-muted { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.doc-preview { width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; background: #f3f4f6; }
+.doc-progress { height: 10px; border-radius: 999px; background: #e5e7eb; overflow: hidden; }
+.doc-progress > div { height: 100%; background: var(--green-700); transition: width 0.2s; }
+.doc-banner { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 8px; background: #fef3c7; font-size: 0.85rem; }
+.doc-warn { margin: 0; padding: 8px 10px; border-radius: 8px; background: #fef3c7; color: #78350f; font-size: 0.85rem; }
+
+.doc-card { display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+.doc-card p { margin: 0; }
+.doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px; border-radius: 10px; }
+.doc-head.ok { background: #dcfce7; color: #14532d; }
+.doc-head.warn { background: #fef3c7; color: #78350f; }
+.doc-head.crit { background: #fee2e2; color: #7f1d1d; }
+.doc-head.none { background: #e5e7eb; color: #1f2937; }
+.doc-section h4 { margin: 0 0 4px; font-size: 0.9rem; }
+.doc-section ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.doc-peer { display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; }
+.doc-esc { padding: 10px 12px; border-radius: 8px; background: #fff7ed; border-left: 5px solid var(--amber); display: flex; flex-direction: column; gap: 6px; }
+.doc-esc ul { margin: 0; padding-left: 18px; font-size: 0.82rem; }
+.doc-reply { padding: 10px 12px; border-radius: 8px; background: #dcfce7; border-left: 5px solid #16a34a; }
+.doc-outcome { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
+.doc-radio { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.doc-thanks { display: flex; align-items: center; gap: 6px; color: #166534; }
+
+.doc-list { display: flex; flex-direction: column; gap: 8px; }
+.doc-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+.doc-pill { padding: 2px 8px; border-radius: 999px; background: #e5e7eb; font-size: 0.72rem; white-space: nowrap; }
+.doc-pill.escalated { background: #fef3c7; }
+.doc-pill.responded { background: #dcfce7; }
+.doc-pill.urgent { background: #fee2e2; color: #7f1d1d; }
+.doc-case { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.doc-case img { width: 100%; max-height: 240px; object-fit: contain; border-radius: 8px; background: #f3f4f6; }
+
+@media (max-width: 720px) {
+  .app-header { flex-wrap: wrap; }
+  .header-actions { flex-wrap: wrap; }
+  .brand small { display: none; }
+}
